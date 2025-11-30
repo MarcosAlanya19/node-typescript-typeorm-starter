@@ -1,11 +1,8 @@
 import mysql from 'mysql2/promise';
+import { config } from '../config';
 
 export async function ensureDatabaseExists() {
-  const host = process.env.DB_HOST || 'localhost';
-  const port = Number(process.env.DB_PORT || 3306);
-  const user = process.env.DB_USER || 'root';
-  const password = process.env.DB_PASSWORD || '';
-  const database = process.env.DB_NAME || 'orders_db';
+  const { DB_HOST: host, DB_PORT: port, DB_USER: user, DB_PASSWORD: password, DB_NAME: database } = config;
 
   const conn = await mysql.createConnection({ host, port, user, password });
   try {

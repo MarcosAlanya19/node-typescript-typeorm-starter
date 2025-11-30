@@ -1,9 +1,10 @@
 import 'reflect-metadata';
 import app from './app';
+import { config } from './config';
 import { ensureDatabaseExists } from './db/createDatabase';
 import { AppDataSource } from './db/data-source';
 
-const port = Number(process.env.PORT || 3000);
+const port = config.PORT;
 
 async function start() {
   try {
