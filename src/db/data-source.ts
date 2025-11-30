@@ -1,7 +1,5 @@
 import 'reflect-metadata';
 import { DataSource } from 'typeorm';
-import { Order } from '../entities/Order';
-import { OrderItem } from '../entities/OrderItem';
 
 export const AppDataSource = new DataSource({
   type: 'mysql',
@@ -9,8 +7,8 @@ export const AppDataSource = new DataSource({
   port: Number(process.env.DB_PORT || 3306),
   username: process.env.DB_USER || 'root',
   password: process.env.DB_PASSWORD || '',
-  database: process.env.DB_NAME || 'orders_db',
-  entities: [Order, OrderItem],
+  database: process.env.DB_NAME || 'rooms_db',
+  entities: [],
   synchronize: true,
   logging: false,
 });

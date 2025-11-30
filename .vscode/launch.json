@@ -4,12 +4,12 @@
     {
       "type": "node",
       "request": "launch",
-      "name": "Debug TypeScript",
+      "name": "Launch Dev (npm)",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev"],
+      "cwd": "${workspaceFolder}",
+      "autoAttachChildProcesses": true,
       "skipFiles": ["<node_internals>/**"],
-      "program": "${workspaceFolder}/src/infrastructure/server.ts",
-      "preLaunchTask": "tsc: build - tsconfig.json",
-      "outFiles": ["${workspaceFolder}/dist/**/*.js"],
-      "runtimeArgs": ["-r", "ts-node/register", "-r", "tsconfig-paths/register"],
       "env": {
         "NODE_ENV": "development"
       },
@@ -18,12 +18,10 @@
     },
     {
       "type": "node",
-      "request": "launch",
-      "name": "Debug Current File",
-      "skipFiles": ["<node_internals>/**"],
-      "program": "${file}",
-      "runtimeArgs": ["-r", "ts-node/register", "-r", "tsconfig-paths/register"],
-      "console": "integratedTerminal"
+      "request": "attach",
+      "name": "Attach to Dev (9229)",
+      "port": 9229,
+      "restart": true
     }
   ]
 }
