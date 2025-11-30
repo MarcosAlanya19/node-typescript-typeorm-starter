@@ -8,3 +8,9 @@ export class AppError extends Error {
     this.name = name;
   }
 }
+
+export class ValidationError extends AppError {
+  constructor(message: string, details?: unknown) {
+    super(message, 400, details, 'VALIDATION_ERROR');
+  }
+}
