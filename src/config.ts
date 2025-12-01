@@ -10,6 +10,7 @@ const EnvSchema = z.object({
     .transform((v) => (v ? Number(v) : 3000))
     .pipe(z.number().int().min(0)),
   DB_HOST: z.string().optional().default('localhost'),
+  NODE_ENV: z.enum(['development', 'production']).default('development'),
   DB_PORT: z
     .string()
     .optional()

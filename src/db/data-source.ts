@@ -9,7 +9,10 @@ export const AppDataSource = new DataSource({
   username: config.DB_USER,
   password: config.DB_PASSWORD,
   database: config.DB_NAME,
-  entities: [],
-  synchronize: true,
-  logging: false,
+  entities: [config.NODE_ENV === 'development' ? 'src/entities/**/*.ts' : 'dist/entities/**/*.js'],
+  migrations: [config.NODE_ENV === 'development' ? 'src/migrations/**/*.ts' : 'dist/migrations/**/*.js'],
+  synchronize: false,
+  logging: config.NODE_ENV === 'development',
+  migrationsRun: false,
+  migrationsTableName: 'migrations_history',
 });
