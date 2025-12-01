@@ -10,7 +10,7 @@ export const AppDataSource = new DataSource({
   password: config.DB_PASSWORD,
   database: config.DB_NAME,
   entities: [config.NODE_ENV === 'development' ? 'src/entities/**/*.ts' : 'dist/entities/**/*.js'],
-  migrations: [config.NODE_ENV === 'development' ? 'src/migrations/**/*.ts' : 'dist/migrations/**/*.js'],
+  migrations: [config.NODE_ENV === 'development' ? 'src/db/migrations/**/*.ts' : 'dist/db/migrations/**/*.js'],
   synchronize: false,
   logging: config.NODE_ENV === 'development',
   migrationsRun: false,
